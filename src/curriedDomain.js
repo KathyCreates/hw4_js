@@ -15,7 +15,11 @@
 */
 
 function curriedDomain(protocol) {
-  // code
+  return function (domainName) {
+    return function (tld) {
+      return `${protocol}://${domainName}.${tld}`;
+    }
+  }
 }
 
 // Приклад використання
@@ -26,7 +30,7 @@ function curriedDomain(protocol) {
 
 /*
  Ось як працює цей код:
-
+ 
  При першому виклику curriedDomain приймає протокол (protocol, наприклад, ‘http’ або ‘https’) і повертає функцію, яка приймає назву домену.
  При другому виклику ця повернена функція приймає назву домену (domainName, наприклад, ‘example’ або ‘mywebsite’) і повертає ще одну функцію, яка приймає домен верхнього рівня.
  При третьому виклику остання функція приймає домен верхнього рівня (tld, наприклад, ‘com’, ‘org’) і повертає повне доменне ім’я у форматі protocol://domainName.tld.
